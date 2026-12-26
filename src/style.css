@@ -1,0 +1,209 @@
+@import '@fontsource-variable/besley/wght.css';
+@import '@fontsource-variable/libre-franklin/wght.css';
+@import '@fontsource/courier-prime/latin-400.css';
+@import '@fontsource/courier-prime/latin-700.css';
+:root {
+  --wall: #dfe3e2;
+  --ink: #231d1a;
+  --red: #b3241b;
+  color-scheme: light;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  background: var(--wall);
+}
+body {
+  font:
+    400 19px/1.5 'Libre Franklin Variable',
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1,
+h2 {
+  font-family: 'Besley Variable', Georgia, serif;
+  font-weight: 480;
+  letter-spacing: -0.022em;
+  line-height: 1.06;
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
+}
+ul {
+  list-style: none;
+}
+a {
+  color: inherit;
+  text-decoration-color: var(--red);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+a:hover {
+  color: var(--red);
+}
+a:focus-visible {
+  outline: 3px solid var(--red);
+  outline-offset: 5px;
+  border-radius: 2px;
+}
+#veil {
+  position: fixed;
+  inset: 0;
+  background: var(--wall);
+  z-index: 5;
+  transition: opacity 0.8s ease;
+  pointer-events: none;
+  display: none;
+}
+
+/* still page: the default, and what reduced motion or no WebGL keeps */
+#stage {
+  display: none;
+}
+.beat {
+  padding: clamp(40px, 7vh, 90px) 6vw;
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.beat > * {
+  max-width: 34ch;
+}
+.beat h1 {
+  font-size: clamp(64px, 15vw, 210px);
+  max-width: none;
+}
+.beat h2 {
+  font-size: clamp(36px, 5vw, 72px);
+  max-width: 16ch;
+}
+.links {
+  display: grid;
+  gap: 8px;
+}
+.links a {
+  display: inline-block;
+  padding: 5px 0;
+  font-weight: 500;
+}
+
+.beat .shot {
+  max-width: none;
+  margin-top: 20px;
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 3px;
+}
+.live .shot {
+  display: none;
+}
+.live #stage {
+  display: block;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+}
+.live #veil {
+  display: block;
+}
+.live main {
+  height: 1300vh;
+}
+.live .beat {
+  position: fixed;
+  z-index: 1;
+  padding: 0;
+  display: block;
+  left: 5vw;
+  top: 11vh;
+  opacity: 0;
+  visibility: hidden;
+  will-change: transform, opacity;
+}
+.live .beat > * + * {
+  margin-top: 16px;
+}
+.live h1 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.live h2 {
+  font-size: clamp(34px, 3.7vw, 64px);
+  max-width: 14ch;
+  margin-bottom: 20px;
+}
+.live .beat p {
+  max-width: 31ch;
+  font-size: clamp(17px, 1.3vw, 21px);
+}
+.live .fact {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.live [data-beat='outage'] {
+  left: auto;
+  right: 5vw;
+  width: 29vw;
+}
+.live [data-beat='hero'] {
+  margin-left: 8px;
+}
+.live [data-beat='hero'] .role {
+  font-weight: 620;
+}
+.live [data-beat='hero'] > * + * {
+  margin-top: 2px;
+}
+.live [data-beat='hero'] .line {
+  max-width: 36ch;
+}
+.live [data-beat='databank'] .fact {
+  position: static;
+  width: auto;
+  height: auto;
+  clip-path: none;
+  overflow: visible;
+}
+.live [data-beat='databank'] .fact span {
+  display: block;
+}
+@media (max-aspect-ratio: 1/1) {
+  .live .beat,
+  .live [data-beat='outage'] {
+    margin-left: 0;
+    left: 24px;
+    right: 24px;
+    top: 7vh;
+    width: auto;
+  }
+  .live h2 {
+    font-size: clamp(32px, 8.6vw, 60px);
+  }
+  .live .beat p {
+    font-size: 17px;
+    max-width: 34ch;
+  }
+  .live .beat > * + * {
+    margin-top: 10px;
+  }
+  .live h2 {
+    margin-bottom: 12px;
+  }
+}

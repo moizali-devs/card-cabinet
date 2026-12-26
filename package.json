@@ -1,0 +1,35 @@
+{
+  "name": "card-cabinet",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A walnut card cabinet with seventy drawers that files its own cards as you scroll. Three.js, no baked animation.",
+  "author": "Moiz Ali",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5194 --strictPort",
+    "check": "node tools/check.mjs",
+    "perf": "node tools/perf.mjs",
+    "stills": "node tools/stills.mjs",
+    "media": "node tools/media.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/besley": "^6.0.0",
+    "@fontsource-variable/libre-franklin": "^6.0.0",
+    "@fontsource/courier-prime": "^6.0.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.6"
+  },
+  "prettier": {
+    "singleQuote": true,
+    "printWidth": 120
+  }
+}
