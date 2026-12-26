@@ -136,12 +136,12 @@ Measured in Chromium on Windows, on a desktop with an AMD RX 9070 XT and a 60 Hz
 
 | Viewport | Drawn at | Median frame | Slowest frame, per run | Frames over 20 ms, per run |
 | --- | --- | --- | --- | --- |
-| 1440 x 900 | 2520 x 1575 | 16.7 ms | 18, 117 and 133 ms | 0, 1 and 1 of about 835 |
-| 390 x 844 | 682 x 1477 | 16.7 ms | 17, 133 and 150 ms | 0, 1 and 2 of about 835 |
+| 1440 x 900 | 2520 x 1575 | 16.7 ms | 16.8, 16.9 and 16.9 ms | 0, 0 and 0 of 838 |
+| 390 x 844 | 682 x 1477 | 16.7 ms | 16.9, 17.0 and 17.0 ms | 0, 0 and 0 of about 838 |
 
 16.7 ms is the limit of a 60 Hz screen. One frame on its own takes about 1 to 2.5 ms on that card, for about 340,000 triangles in 42 draw calls, shadows included.
 
-The single long frames came at different places in the scroll, and two of the six runs had none. The machine was busy with other work and short of memory during the test, which is the likely cause but not a proven one.
+An earlier set of runs, on the same machine while it was short of memory, had one or two single frames of 117 to 150 ms in four of its six runs.
 
 **What this does not show.** That is a fast desktop graphics card. The phone row is a phone-sized window on the same machine. Ordinary laptops, real phones, Safari and Firefox are untested.
 
