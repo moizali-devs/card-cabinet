@@ -9,7 +9,7 @@ import { bundleProp, longDrawer, readingGlass, SLOPE, slope, trayProp } from './
 import { actors } from './actors.js';
 import { captions } from './captions.js';
 import { scroller } from './scroll.js';
-import { CAM, SUNBOX, T, bundle, cloud, drawers, fill, shelf } from './timeline.js';
+import { CAM, CAPTIONS, SUNBOX, T, bundle, cloud, drawers, fill, shelf } from './timeline.js';
 import { CELL, TOP, X, Y, PY, WALL_Z } from './spec.js';
 import { ease, lerp, soft } from './util.js';
 const q = new URLSearchParams(location.search),
@@ -24,11 +24,30 @@ const canGL = () => {
   }
 };
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches || q.has('still') || q.has('nogl') || !canGL();
+// the plain page underneath: every section with its photograph
+function showStill(ready) {
+  root.classList.remove('live');
+  root.classList.add('still');
+  document.getElementById('veil')?.remove();
+  for (const el of document.querySelectorAll('.beat')) el.removeAttribute('style');
+  root.dataset.ready = ready;
+}
 async function live() {
   root.classList.add('live');
   history.scrollRestoration = 'manual';
   const veil = document.getElementById('veil'),
     el = document.getElementById('stage');
+  let raf = 0,
+    lost = false;
+  // the graphics context can vanish mid-visit: carry on as the still page, at the section on screen
+  el.addEventListener('webglcontextlost', () => {
+    const s = (scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight)) * T;
+    const beat = Object.keys(CAPTIONS).findLast((k) => CAPTIONS[k][0] <= s);
+    lost = true;
+    cancelAnimationFrame(raf);
+    showStill('lost');
+    document.querySelector(`[data-beat=${beat}]`).scrollIntoView();
+  });
   const S = stage(el),
     { r, scene, camera } = S,
     aniso = Math.min(8, r.capabilities.getMaxAnisotropy());
@@ -218,7 +237,6 @@ async function live() {
   }
   const frames = [];
   let last = 0,
-    raf = 0,
     forced = null;
   const frame = (now) => {
     raf = requestAnimationFrame(frame);
@@ -241,19 +259,23 @@ async function live() {
     raf = requestAnimationFrame(frame);
   };
   document.addEventListener('visibilitychange', () => {
-    document.hidden ? cancelAnimationFrame(raf) : run();
+    if (document.hidden || lost) cancelAnimationFrame(raf);
+    else run();
   });
   let rt;
   addEventListener('resize', () => {
     clearTimeout(rt);
     rt = setTimeout(() => {
+      if (lost) return;
       size();
       anchor();
     }, 100);
   });
+  if (lost) return showStill('lost');
   run();
   requestAnimationFrame(() =>
     requestAnimationFrame(() => {
+      if (lost) return;
       veil.style.opacity = 0;
       setTimeout(() => veil.remove(), 900);
       root.dataset.ready = '1';
@@ -277,16 +299,9 @@ async function live() {
     info: r.info,
   };
 }
-if (still) {
-  root.classList.remove('live');
-  root.classList.add('still');
-  document.getElementById('veil')?.remove();
-  root.dataset.ready = '1';
-} else
+if (still) showStill('1');
+else
   live().catch((e) => {
     console.error(e);
-    root.classList.remove('live');
-    root.classList.add('still');
-    document.getElementById('veil')?.remove();
-    root.dataset.ready = 'failed';
+    showStill('failed');
   });

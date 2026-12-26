@@ -101,7 +101,7 @@ export function stage(canvas) {
     sun.position.copy(c).addScaledVector(dir, 40);
     sun.target.updateMatrixWorld();
     sun.shadow.radius = Math.min(7, 0.075 / t);
-    if (Math.abs(h - half) > 1e-4) {
+    if (h !== half) {
       const k = sun.shadow.camera;
       k.left = k.bottom = -h;
       k.right = k.top = h;

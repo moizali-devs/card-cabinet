@@ -121,7 +121,7 @@ tools/                checks, performance, pictures, textures
 
 | Command | What it does |
 | --- | --- |
-| `npm run check` | Compares frames scrolling down and up, desktop and phone, and tests the still versions |
+| `npm run check` | Compares frames scrolling down and up, desktop and phone, and tests the still versions, including losing the graphics mid-visit |
 | `npm run perf` | Frame pacing over a full scroll, and the cost of single frames |
 | `npm run stills` | Takes the photographs for the still version |
 | `npm run media` | Takes the pictures in this README (needs ffmpeg) |
@@ -151,6 +151,7 @@ The page has one safeguard. Before it appears, it times a few frames behind a pa
 
 - **Reduced motion** gets a still page: a photograph of each section with the same words and normal scrolling.
 - **No WebGL 2** gets the same still page. Add `?still` to the address to see it.
+- **Graphics lost mid-visit** switches to the still page too, at the section you were reading.
 - **No JavaScript** gets it too, because the still page is the plain HTML.
 - The text is real HTML, the canvas is hidden from screen readers, and links show a clear focus ring.
 
